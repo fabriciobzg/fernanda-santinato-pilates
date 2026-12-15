@@ -82,6 +82,12 @@ img{display:block;max-width:100%}
 .spine{position:absolute;left:-44px;top:6%;height:88%;width:auto;overflow:visible;pointer-events:none}
 .visual.nophoto .spine{left:50%;transform:translateX(-50%)}
 .visual:not(.nophoto) .spine{display:none} /* com a foto, a coluna que ela segura já diz tudo */
+.visual:not(.nophoto){background:transparent}
+/* a foto sobe como uma cortina e assenta: uma vez, ao abrir */
+@keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{transform:scale(1.08)}}
+.js .visual .photo{animation:reveal 720ms var(--ease-in-out) 60ms both}
+.js .visual .photo img{animation:settle 1000ms var(--ease-out) 60ms both}
 .spine .cord{fill:none;stroke:var(--wine);stroke-width:1.5;opacity:.35}
 .spine .vb{fill:var(--bg);stroke:var(--wine);stroke-width:2}
 .spine .pr{stroke:var(--wine);stroke-width:2;stroke-linecap:round}
@@ -194,7 +200,46 @@ section{padding:88px 0}
 .team.nophoto{grid-template-columns:1fr;max-width:760px}
 .team figure{margin:0;border-radius:20px;overflow:hidden;background:var(--rose-2)}
 .team figure{max-width:460px}
-.team figure img{width:100%;height:auto;aspect-ratio:9/10;object-fit:cover}
+.team figure img,.team figure video{display:block;width:100%;height:auto;aspect-ratio:9/10;object-fit:cover}
+
+/* onde dói */
+.map{display:grid;grid-template-columns:minmax(240px,360px) 1fr;gap:24px 72px;align-items:center}
+.body{width:100%;height:auto;max-height:560px;display:block;margin:0 auto;overflow:visible}
+.body .sil{fill:#fff;stroke:var(--wine);stroke-width:2;stroke-linejoin:round}
+.body .head{fill:#fff;stroke:var(--wine);stroke-width:2}
+.body .v{fill:var(--bg);stroke:var(--wine);stroke-width:1.2;transition:fill .15s ease}
+.map[data-sel=coluna] .body .v{fill:var(--wine);transition:fill .2s ease calc(var(--i)*16ms)}
+.body .hl{fill:var(--wine);opacity:0;transform:scale(.9);transform-box:fill-box;transform-origin:center;transition:opacity .2s ease,transform .25s var(--ease-out)}
+.map[data-sel=coluna] .hl.coluna,.map[data-sel=ombro] .hl.ombro,.map[data-sel=joelho] .hl.joelho{opacity:.14;transform:none}
+.body .hs{cursor:pointer}
+.body .hs.coluna .dot{display:none} /* na coluna o sinal são as próprias vértebras */
+.body .hs .ring{fill:transparent;stroke:var(--wine);stroke-width:1.5;opacity:.35;transition:opacity .15s ease}
+.body .hs .dot{fill:#fff;stroke:var(--wine);stroke-width:2;transition:fill .15s ease}
+.map[data-sel=coluna] .hs.coluna .dot,.map[data-sel=ombro] .hs.ombro .dot,.map[data-sel=joelho] .hs.joelho .dot{fill:var(--wine)}
+.map[data-sel=coluna] .hs.coluna .ring,.map[data-sel=ombro] .hs.ombro .ring,.map[data-sel=joelho] .hs.joelho .ring{opacity:.9}
+@media (hover:hover) and (pointer:fine){.body .hs:hover .ring{opacity:.8}}
+.regs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.reg{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.reg:active{transform:scale(0.97)}
+.reg[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+@media (hover:hover) and (pointer:fine){.reg:not([aria-pressed=true]):hover{border-color:var(--wine)}}
+.panel{margin-top:20px;padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.panel h3{font-size:28px;line-height:1.1;font-stretch:86%}
+.panel p{color:var(--muted);margin-top:10px;max-width:34em}
+.tags{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:14px;font-weight:600;color:var(--wine)}
+.tags span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--wine);margin-right:8px;vertical-align:2px}
+.panel .btn{margin-top:24px}
+@media (max-width:860px){
+  .map{grid-template-columns:1fr;gap:20px}
+  .map>div:not(.fig){display:contents}
+  .regs{margin-top:20px}
+  .map .fig{order:2;width:170px;margin:0 auto}
+  .map .copy{order:1}
+  .map .panel-wrap{order:3}
+  .panel{padding:20px}
+  .panel h3{font-size:24px}
+  .panel .btn{width:100%}
+}
 .team p{color:color-mix(in srgb,var(--ink) 78%,var(--rose));margin-top:16px;max-width:32em;font-size:17px;line-height:27px}
 .team .acts{margin-top:28px}
 @media (max-width:860px){.team{grid-template-columns:1fr;gap:32px}}
@@ -222,6 +267,9 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
 @media (prefers-reduced-motion:reduce){
   .in{animation:fade .2s ease both}
   .js .spine .vt{animation:none}
+  .js .visual .photo{animation:fade .2s ease both}
+  .js .visual .photo img{animation:none}
+  .reg:active{transform:none}
   .js .spine .fade-in{animation:fade .2s ease both}
   .js .rv{transform:none;transition:opacity .2s ease}
   .btn:active,.slot:active,.tab:active{transform:none}
@@ -238,7 +286,7 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
 
 <header class="top wrap">
   <a class="brand" href="#"><b>Fernanda Santinato</b><small>Fisioterapia e Pilates</small></a>
-  <nav aria-label="Seções"><a href="#horarios">Horários</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a class="keep" href="#contato">Contato</a></nav>
+  <nav aria-label="Seções"><a href="#horarios">Horários</a><a href="#onde-doi">Onde dói</a><a href="#tratamentos">Tratamentos</a><a class="keep" href="#contato">Contato</a></nav>
 </header>
 
 <main>
@@ -277,6 +325,28 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
   </div>
 </section>
 
+<section id="onde-doi" aria-labelledby="t6" style="padding-top:24px">
+  <div class="wrap map" id="map" data-sel="coluna">
+    <div class="fig rv">
+      <svg class="body" id="body" viewBox="0 0 200 440" aria-hidden="true"></svg>
+    </div>
+    <div>
+      <div class="copy rv" style="--d:60ms">
+        <h2 id="t6" class="h2">Onde <span class="mark">dói<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 50 4, 120 4, 197 10"/></svg></span>?</h2>
+        <p class="sub">Toque na região e veja como a Fernanda pode ajudar.</p>
+        <div class="regs" role="group" aria-label="Regiões do corpo">
+          <button type="button" class="reg" data-r="coluna" aria-pressed="true">Coluna</button>
+          <button type="button" class="reg" data-r="ombro" aria-pressed="false">Ombro</button>
+          <button type="button" class="reg" data-r="joelho" aria-pressed="false">Joelho</button>
+        </div>
+      </div>
+      <div class="panel-wrap rv" style="--d:100ms">
+        <div class="panel" id="panel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="svc-s" id="tratamentos" aria-labelledby="t3">
   <div class="wrap">
     <div class="svc-head">
@@ -305,7 +375,7 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
 
 <section class="team-s" id="equipe" aria-labelledby="t5">
   <div class="wrap team" id="team">
-    <figure class="rv"><img src="img/atendimento.jpg" alt="Atendimento no estúdio: paciente faz exercício na maca com a bola" width="720" height="800" loading="lazy" decoding="async" onerror="document.getElementById('team').classList.add('nophoto');this.closest('figure').remove()"></figure>
+    <figure class="rv"><video id="vid" src="img/atendimento.mp4" poster="img/atendimento.jpg" width="720" height="800" muted loop playsinline preload="none" aria-label="Atendimento no estúdio: paciente faz exercício na maca com a bola"></video></figure>
     <div class="rv" style="--d:60ms">
       <h2 id="t5" class="h2">Aqui você não é só mais um <span class="mark">paciente<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 50 5, 120 3, 197 9"/></svg></span></h2>
       <p>A Fernanda Santinato é fisioterapeuta especialista em dor e movimento. No estúdio do Jardim São Vicente, ela e a equipe atendem fisioterapia e pilates clínico.</p>
@@ -447,6 +517,52 @@ go.addEventListener('click',()=>{
 new IntersectionObserver(([e])=>{gridVisible=e.isIntersecting||e.boundingClientRect.top>0;paint(false)},{rootMargin:'0px 0px -20% 0px'}).observe($('grid'));
 mq.addEventListener('change',()=>paint(false));
 paint(false);
+
+/* ===== onde dói: corpo de costas, com a coluna à mostra ===== */
+const DOR={
+  coluna:{t:'Coluna travada',p:'Acorda com a coluna rígida e leva alguns minutos para conseguir se mexer? Não normalize viver com dor: vale investigar a causa, com uma avaliação individualizada.',tags:['Terapias manuais','Pilates clínico'],msg:'Tenho dor na coluna e queria marcar uma avaliação.'},
+  ombro:{t:'Dor no ombro',p:'No esporte, como no vôlei, não basta tratar a dor. A reabilitação prepara o ombro para as exigências do movimento, com força e estabilidade.',tags:['Reabilitação','Terapias manuais'],msg:'Tenho dor no ombro e queria marcar uma avaliação.'},
+  joelho:{t:'Joelho que estala',p:'Estalar pode ser normal ou um sinal de alerta. Na avaliação, a Fernanda entende o seu caso e indica o tratamento.',tags:['Reabilitação','Pilates clínico'],msg:'Meu joelho estala e eu queria marcar uma avaliação.'}
+};
+(function body(){
+  /* metade esquerda do contorno, do pescoço até o meio das pernas; a direita é o espelho */
+  const start=[92,56],L=[
+    [88,70,72,74,58,80],[48,85,44,95,43,108],[41,130,39,150,37,170],[35,190,33,206,32,222],
+    [31,232,33,241,38,241],[43,241,46,233,45,224],[46,208,49,192,52,176],[55,156,57,136,61,118],
+    [63,140,65,160,66,178],[63,196,61,212,63,228],[66,262,68,290,70,314],[72,342,74,372,75,398],
+    [74,410,69,418,73,425],[80,430,91,427,92,419],[92,400,90,370,90,342],[90,314,92,290,95,262],[97,250,98,242,100,238]
+  ];
+  const P=[start,...L.map(s=>[s[4],s[5]])],m=x=>200-x;
+  let d=`M${start}`+L.map(s=>` C${s[0]} ${s[1]} ${s[2]} ${s[3]} ${s[4]} ${s[5]}`).join('');
+  for(let i=L.length-1;i>=0;i--){const s=L[i],p=P[i];d+=` C${m(s[2])} ${s[3]} ${m(s[0])} ${s[1]} ${m(p[0])} ${p[1]}`}
+  d+=' Z';
+  let v='';for(let i=0;i<12;i++){const y=76+i*13.4,w=8+i*0.45;v+=`<rect class="v" style="--i:${11-i}" x="${(100-w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="8.4" rx="2.6"/>`}
+  const hs=(r,x,y)=>`<g class="hs ${r}" data-r="${r}"><circle class="ring" cx="${x}" cy="${y}" r="15"/><circle class="dot" cx="${x}" cy="${y}" r="6"/></g>`;
+  $('body').innerHTML=`<path class="sil" d="${d}"/><ellipse class="head" cx="100" cy="34" rx="19" ry="23"/>
+    <rect class="hl coluna" x="88" y="68" width="24" height="172" rx="12"/><ellipse class="hl ombro" cx="54" cy="96" rx="20" ry="22"/><ellipse class="hl joelho" cx="80" cy="316" rx="20" ry="24"/>
+    ${v}${hs('ombro',54,96)}${hs('coluna',100,200)}${hs('joelho',80,316)}`;
+})();
+const map=$('map'),panel=$('panel'),regs=[...document.querySelectorAll('.reg')];
+function paintDor(r,animate){
+  const c=DOR[r];
+  map.dataset.sel=r;
+  regs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r===r)));
+  const href=`https://wa.me/55${WHATSAPP}?text=${encodeURIComponent('Olá, Fernanda! '+c.msg)}`;
+  panel.innerHTML=`<h3>${c.t}</h3><p>${c.p}</p><div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="btn" href="${href}" target="_blank" rel="noopener">Falar sobre minha dor no WhatsApp</a>`;
+  if(animate&&!reduce)panel.animate([{opacity:0,transform:'translateY(6px)',filter:'blur(2px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:220,easing:EASE});
+}
+paintDor('coluna',false);
+/* toque/clique anima; teclado troca sem animação */
+regs.forEach(b=>b.addEventListener('click',e=>{if(b.dataset.r!==map.dataset.sel)paintDor(b.dataset.r,e.detail!==0)}));
+$('body').addEventListener('click',e=>{const g=e.target.closest('.hs');if(g&&g.dataset.r!==map.dataset.sel)paintDor(g.dataset.r,true)});
+
+/* vídeo do atendimento: só toca quando está na tela; sem movimento para quem pediu menos movimento ou economia de dados */
+const vid=$('vid');
+const saveData=navigator.connection&&navigator.connection.saveData;
+if(vid&&!reduce&&!saveData&&'IntersectionObserver' in window){
+  vid.muted=true;
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){vid.preload='auto';const p=vid.play();if(p)p.catch(()=>{})}else vid.pause()},{threshold:.35}).observe(vid);
+}
 
 /* revelar ao rolar */
 const rv=document.querySelectorAll('.rv');
