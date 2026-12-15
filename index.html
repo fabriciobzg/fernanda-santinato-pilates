@@ -4,94 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fernanda Santinato · Fisioterapia e Pilates em Itupeva</title>
-<meta name="description" content="Fisioterapia e pilates no Jardim São Vicente, Itupeva. Veja os horários da semana e peça uma aula experimental.">
-<meta name="theme-color" content="#F5F3EE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F4A3F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='600' font-size='28' text-anchor='middle' fill='%23F5F3EE'%3EFS%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Fisioterapeuta especialista em dor e movimento. Terapias manuais, injetáveis e pilates clínico no Jardim São Vicente, Itupeva. Veja os horários da semana e peça uma aula experimental.">
+<meta name="theme-color" content="#FBF7F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238A2445'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' text-anchor='middle' fill='%23FFF5F6'%3EFS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Direção: o quadro de horários da recepção, passado a limpo. Pedra clara, tinta verde escura,
-   uma fonte (Manrope), linhas finas no lugar de cartões. A grade da semana abre a página.
-   Movimento: curto e com motivo (entrada única no topo, toque nos botões, troca de dia, barra de pedido). */
+/* Direção
+   Produto: fisioterapia e pilates clínico em Itupeva, para quem tem dor e quer voltar a se mexer.
+   Caráter: acolhedor, firme, próximo.
+   Mundo: a sala de atendimento (maca, espaldar, modelo de coluna) e a marca dela: bordô e o rosé do jaleco.
+   Momentos: a foto dela no topo e uma coluna vertebral em traço bordô que se alinha ao abrir.
+   Assinatura: o sublinhado à mão em bordô, como nos posts dela, sob uma palavra por título. */
 :root{
-  --bg:#F5F3EE; --bg-2:#ECE9E1; --ink:#1F2421; --muted:#5E655F; --line:#D9D5CA;
-  --green:#2F4A3F; --green-2:#3E5F51; --sage:#E1E6DC; --sage-2:#D5DDCF; --on-green:#F1F0EA; --on-green-muted:#B4C1B8;
-  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1); --r:12px;
+  --bg:#FBF7F5; --bg-2:#F4ECE9; --rose:#F2DFDC; --rose-2:#EACFCB; --line:#E7DAD6;
+  --ink:#241A1D; --muted:#6E5F63; --wine:#8A2445; --wine-2:#741D3A; --wine-deep:#561327; --on-wine:#FFF5F6; --on-wine-muted:#E2B9C2;
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-in-out:cubic-bezier(0.77,0,0.175,1); --ease-drawer:cubic-bezier(0.32,0.72,0,1);
+  --r:14px; --display:"Archivo",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;font-stretch:88%;letter-spacing:-0.015em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
 button{font:inherit;color:inherit}
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 img{display:block;max-width:100%}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 @media (max-width:520px){.wrap{padding:0 16px}}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:60;border-radius:8px}
 .skip:focus{left:8px}
-:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+
+/* sublinhado à mão (assinatura) */
+.mark{position:relative;white-space:nowrap;color:var(--wine)}
+.mark svg{position:absolute;left:-2%;bottom:-0.16em;width:104%;height:.34em;overflow:visible}
+.mark path{fill:none;stroke:var(--wine);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
 
 /* topo */
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px}
-.mark{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
-.mark b{font-weight:700;font-size:17px;letter-spacing:-0.02em}
-.mark small{font-size:13px;color:var(--muted)}
-.top nav{display:flex;gap:24px;font-size:14px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:var(--display);font-weight:700;font-stretch:85%;font-size:20px;letter-spacing:-0.01em;color:var(--wine)}
+.brand small{font-size:13px;color:var(--muted)}
+.top nav{display:flex;align-items:center;gap:24px;font-size:14px}
 .top nav a{text-decoration:none;color:var(--muted);transition:color .2s ease}
 @media (hover:hover) and (pointer:fine){.top nav a:hover{color:var(--ink)}}
-@media (max-width:720px){.top nav a:not(.keep){display:none}}
+@media (max-width:760px){.top nav a:not(.keep){display:none}}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:var(--on-green);font:600 15px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--wine);background:var(--wine);color:var(--on-wine);font:600 15px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;user-select:none;-webkit-user-select:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
 .btn:active{transform:scale(0.97)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--green-2);border-color:var(--green-2)}.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.btn svg{width:18px;height:18px;flex:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--wine-2);border-color:var(--wine-2)}.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
 
 /* entrada do topo: uma vez por visita, sem travar clique */
-@keyframes rise{from{opacity:0;transform:translateY(var(--y,10px))}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--y,12px))}}
 @keyframes fade{from{opacity:0}}
-.in-1,.in-2,.in-3{animation:rise var(--t,480ms) var(--ease-out) var(--d,0ms) both}
-.in-2{--y:8px;--t:420ms;--d:60ms}
-.in-3{--y:8px;--t:460ms;--d:130ms}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes align{from{transform:translateX(var(--dx)) rotate(var(--dr))}}
+.in{animation:rise var(--t,500ms) var(--ease-out) var(--d,0ms) both}
+.js .mark path{animation:draw 520ms var(--ease-out) 320ms both}
 
-/* hero = grade */
-.hero{padding:24px 0 72px}
-.intro{display:grid;grid-template-columns:1.2fr .8fr;gap:16px 48px;align-items:end;margin-bottom:32px}
-.where{font-size:14px;color:var(--muted);margin-bottom:12px}
-.hero h1{font-size:clamp(30px,4.6vw,54px);line-height:1.06;max-width:15em}
-.lead{color:var(--muted);font-size:17px;line-height:27px;max-width:30em}
-@media (max-width:860px){.intro{grid-template-columns:1fr;margin-bottom:24px}.hero{padding:8px 0 40px}}
+/* hero */
+.hero{padding:16px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-size:14px;color:var(--muted);margin-bottom:16px}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1;font-stretch:82%;font-weight:700;letter-spacing:-0.02em}
+.lead{color:var(--muted);font-size:18px;line-height:28px;max-width:28em;margin-top:20px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 
-.boardhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
-.boardhead h2{font-size:15px;line-height:20px;letter-spacing:0}
-.boardhead span{font-size:13px;color:var(--muted)}
+.visual{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;justify-self:end;border-radius:24px;background:var(--rose);overflow:visible}
+.visual .photo{position:absolute;inset:0;border-radius:24px;overflow:hidden}
+.visual .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.spine{position:absolute;left:-44px;top:6%;height:88%;width:auto;overflow:visible;pointer-events:none}
+.visual.nophoto .spine{left:50%;transform:translateX(-50%)}
+.spine .cord{fill:none;stroke:var(--wine);stroke-width:1.5;opacity:.35}
+.spine .vb{fill:var(--bg);stroke:var(--wine);stroke-width:2}
+.spine .pr{stroke:var(--wine);stroke-width:2;stroke-linecap:round}
+.spine .sac{fill:var(--bg);stroke:var(--wine);stroke-width:2;stroke-linejoin:round}
+.spine .vt{transform-box:fill-box;transform-origin:center}
+.js .spine .vt{animation:align 460ms var(--ease-out) var(--d) both}
+.js .spine .fade-in{animation:fade 500ms ease both}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .visual{order:-1;aspect-ratio:16/10;max-height:none;justify-self:stretch;border-radius:20px}
+  .visual .photo{border-radius:20px}
+  .visual.nophoto{aspect-ratio:auto;height:clamp(150px,40vw,220px)}
+  .spine{left:8px;top:8%;height:84%}
+  .visual.nophoto .spine{left:50%}
+  .eyebrow{margin-bottom:10px}
+  .hero h1{font-size:clamp(36px,10.4vw,56px)}
+  .lead{font-size:16px;line-height:25px;margin-top:14px}
+  .acts{margin-top:20px}
+  .hero .acts{flex-wrap:nowrap}
+  .hero .acts .btn{flex:1 1 auto;padding:0 16px}
+  .boardhead h2{font-size:24px;white-space:nowrap}
+  .boardhead span{font-size:13px}
+}
 
+/* grade */
+.board{padding:24px 0 72px}
+.boardhead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+.boardhead h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1}
+.boardhead span{font-size:14px;color:var(--muted);white-space:nowrap}
 .tabs{display:none;gap:6px;margin-bottom:8px}
-.tab{flex:1 1 0;min-width:0;min-height:56px;border-radius:10px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.tab{flex:1 1 0;min-width:0;min-height:56px;border-radius:12px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
 .tab:active{transform:scale(0.96)}
 .tab small{font-size:12px;color:var(--muted);transition:color .15s ease}
 .tab b{font-variant-numeric:tabular-nums;font-weight:600}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tab[aria-selected=true] small{color:#c9cdc8}
-
-.grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.tab[aria-selected=true]{background:var(--wine);color:var(--on-wine);border-color:var(--wine)}
+.tab[aria-selected=true] small{color:var(--on-wine-muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .col+.col{border-left:1px solid var(--line)}
-.col h3{font-size:14px;line-height:20px;padding:12px;border-bottom:1px solid var(--line);background:var(--bg-2);display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.col h3{font:600 14px/20px "Manrope",sans-serif;letter-spacing:0;padding:12px;border-bottom:1px solid var(--line);background:var(--bg-2);display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .col h3 small{margin-left:auto;font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-.col h3 em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.col h3 em{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wine)}
 .slots{display:grid;gap:6px;padding:8px}
 .slots .none{padding:8px;color:var(--muted);font-size:14px}
-.slot{min-height:56px;border-radius:8px;border:1px solid transparent;background:var(--sage);text-align:left;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;user-select:none;-webkit-user-select:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.slot{min-height:56px;border-radius:10px;border:1px solid transparent;background:var(--rose);text-align:left;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;user-select:none;-webkit-user-select:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
 .slot b{font-weight:600;font-variant-numeric:tabular-nums;font-size:16px}
 .slot small{font-size:12px;color:var(--muted);transition:color .15s ease}
 .slot:active{transform:scale(0.97)}
 .slot.solo{background:transparent;border-color:var(--line)}
-@media (hover:hover) and (pointer:fine){.slot:hover{background:var(--sage-2)}.slot.solo:hover{background:var(--bg-2)}}
-.slot[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on-green)}
-.slot[aria-pressed=true] small{color:var(--on-green-muted)}
+@media (hover:hover) and (pointer:fine){.slot:hover{background:var(--rose-2)}.slot.solo:hover{background:var(--bg-2)}}
+.slot[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--on-wine)}
+.slot[aria-pressed=true] small{color:var(--on-wine-muted)}
 .slot:disabled{background:transparent;border:1px dashed var(--line);color:color-mix(in srgb,var(--ink) 35%,transparent);cursor:default}
 .slot:disabled small{color:inherit}
 .slot:disabled:active{transform:none}
@@ -103,75 +143,84 @@ img{display:block;max-width:100%}
   .col h3{display:none}
   .slots{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
   .slots .none{grid-column:1/-1}
+  .board{padding:8px 0 56px}
 }
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:12px 0 0}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 
-/* escolha + pedido */
 .pick{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px;border-radius:var(--r);background:var(--bg-2)}
 .pick p{font-weight:500;line-height:1.35;min-width:0}
 .pick p small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
 .msg{margin-top:12px;font-size:14px;line-height:20px;min-height:20px;color:var(--muted)}
-.msg.err{color:#8a3b2a}
+.msg.err{color:var(--wine)}
 @media (max-width:860px){
-  .pick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;margin:0;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bg);box-shadow:0 0 0 1px rgba(236,235,229,.14),0 12px 32px -12px rgba(31,36,33,.55);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .2s var(--ease-out),visibility 0s .2s}
+  .pick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;margin:0;padding:10px 10px 10px 16px;background:var(--wine-deep);color:var(--on-wine);box-shadow:0 0 0 1px rgba(255,245,246,.12),0 12px 32px -12px rgba(36,26,29,.6);transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .2s var(--ease-out),visibility 0s .2s}
   .pick.show{transform:none;visibility:visible;transition:transform .32s var(--ease-drawer),visibility 0s}
   .pick p{font-size:14px}
-  .pick p small{color:#aeb4af}
-  .pick .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:44px;padding:0 16px;font-size:14px;flex:none}
+  .pick p small{color:var(--on-wine-muted)}
+  .pick .btn{background:var(--on-wine);color:var(--wine-deep);border-color:var(--on-wine);min-height:44px;padding:0 16px;font-size:14px;flex:none}
 }
 
 /* seções */
 section{padding:88px 0}
 @media (max-width:700px){section{padding:64px 0}}
-.h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+.h2{font-size:clamp(32px,4.4vw,54px);line-height:1.02;font-stretch:84%;font-weight:700;letter-spacing:-0.02em}
+.sub{color:var(--muted);margin-top:16px;max-width:32em;font-size:17px;line-height:27px}
 
-.studio{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px 64px;align-items:start}
-.studio .sub{color:var(--muted);margin-top:12px;max-width:26em}
-.offer{border-top:1px solid var(--line)}
-.offer div{padding:20px 0;border-bottom:1px solid var(--line)}
-.offer h3{font-size:19px;line-height:28px}
-.offer p{color:var(--muted);font-size:15px;line-height:24px;margin-top:2px}
-.shot{margin:48px 0 0;border-radius:var(--r);overflow:hidden;background:var(--bg-2)}
-.shot img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
-@media (max-width:760px){.studio{grid-template-columns:1fr}.shot img{aspect-ratio:4/3}}
+/* serviços */
+.svc-s{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:48px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--wine)}
+.svc div{padding:24px 24px 8px 0}
+.svc div+div{padding-left:24px;border-left:1px solid var(--line)}
+.svc b{display:block;font:600 13px/16px "Manrope",sans-serif;color:var(--wine);font-variant-numeric:tabular-nums;margin-bottom:12px}
+.svc h3{font-size:24px;line-height:1.1;font-stretch:86%}
+.svc p{color:var(--muted);font-size:15px;line-height:24px;margin-top:8px}
+@media (max-width:900px){.svc-head{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}.svc div:nth-child(3){padding-left:0;border-left:0}.svc div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.svc{grid-template-columns:1fr}.svc div,.svc div+div{padding:20px 0;border-left:0}.svc div+div{border-top:1px solid var(--line)}}
 
-.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;counter-reset:s}
+/* como começar */
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;counter-reset:s}
 .steps li{counter-increment:s;padding-top:16px;border-top:1px solid var(--ink)}
-.steps li::before{content:counter(s);display:block;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
-.steps h3{font-size:18px;line-height:26px;margin-bottom:4px}
+.steps li::before{content:counter(s);display:block;font:700 40px/1 var(--display);font-stretch:80%;color:var(--wine);margin-bottom:12px}
+.steps h3{font-size:22px;line-height:1.15;margin-bottom:6px}
 .steps p{color:var(--muted);font-size:15px;line-height:24px}
 @media (max-width:760px){.steps{grid-template-columns:1fr;gap:28px}}
 
-.about-s{background:var(--bg-2)}
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
-.about.nophoto{grid-template-columns:1fr}
-.about figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--line)}
-.about figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.about p{color:var(--muted);margin-top:16px;max-width:34em}
-.about .btn{margin-top:24px}
-@media (max-width:760px){.about{grid-template-columns:1fr;gap:28px}.about figure img{aspect-ratio:4/3}}
+/* equipe */
+.team-s{background:var(--rose)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.team.nophoto{grid-template-columns:1fr;max-width:760px}
+.team figure{margin:0;border-radius:20px;overflow:hidden;background:var(--rose-2)}
+.team figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.team p{color:color-mix(in srgb,var(--ink) 78%,var(--rose));margin-top:16px;max-width:32em;font-size:17px;line-height:27px}
+.team .acts{margin-top:28px}
+@media (max-width:860px){.team{grid-template-columns:1fr;gap:32px}}
 
 /* rodapé */
-footer{background:var(--ink);color:#ECEBE5;padding:88px 0 40px}
-footer h2{max-width:14em}
-footer .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 72px}
-footer .btn{background:#ECEBE5;color:var(--ink);border-color:#ECEBE5}
-footer .btn.ghost{background:transparent;color:#ECEBE5;border-color:#4a514c}
-@media (hover:hover) and (pointer:fine){footer .btn:hover{background:#fff;border-color:#fff}footer .btn.ghost:hover{background:#ECEBE5;color:var(--ink);border-color:#ECEBE5}}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:1px solid #3a403c}
-.cols h3{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9aa39c;margin-bottom:10px}
+footer{background:var(--wine-deep);color:var(--on-wine);padding:96px 0 40px}
+footer .h2{max-width:12em}
+footer .h2 .mark{color:var(--on-wine)}
+footer .h2 .mark path{stroke:#E2949F}
+footer .acts{margin:32px 0 80px}
+footer .btn{background:var(--on-wine);color:var(--wine-deep);border-color:var(--on-wine)}
+footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(255,245,246,.3)}
+@media (hover:hover) and (pointer:fine){footer .btn:hover{background:#fff;border-color:#fff}footer .btn.ghost:hover{background:var(--on-wine);color:var(--wine-deep);border-color:var(--on-wine)}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:1px solid rgba(255,245,246,.16)}
+.cols h3{font:600 12px/16px "Manrope",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--on-wine-muted);margin-bottom:10px}
 .cols p{font-size:15px;line-height:24px}
 .cols a{text-underline-offset:3px}
 @media (max-width:760px){.cols{grid-template-columns:1fr;gap:24px}footer{padding-bottom:120px}}
-.credit{margin-top:56px;font-size:13px;color:#8c958e}
+.credit{margin-top:56px;font-size:13px;color:var(--on-wine-muted)}
 
 /* revelar ao rolar: uma entrada por bloco, só uma vez */
-.js .rv{opacity:0;transform:translateY(12px);transition:opacity .45s var(--ease-out) var(--d,0ms),transform .45s var(--ease-out) var(--d,0ms)}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease-out) var(--d,0ms),transform .5s var(--ease-out) var(--d,0ms)}
 .js .rv.on{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
-  .in-1,.in-2,.in-3{animation:fade .2s ease both}
+  .in{animation:fade .2s ease both}
+  .js .spine .vt{animation:none}
+  .js .spine .fade-in{animation:fade .2s ease both}
   .js .rv{transform:none;transition:opacity .2s ease}
   .btn:active,.slot:active,.tab:active{transform:none}
 }
@@ -183,77 +232,79 @@ footer .btn.ghost{background:transparent;color:#ECEBE5;border-color:#4a514c}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<a class="skip" href="#grade">Pular para os horários</a>
+<a class="skip" href="#horarios">Pular para os horários</a>
 
 <header class="top wrap">
-  <a class="mark" href="#grade"><b>Fernanda Santinato</b><small>Fisioterapia e Pilates</small></a>
-  <nav aria-label="Seções"><a href="#estudio">O estúdio</a><a href="#sobre">A Fernanda</a><a class="keep" href="#contato">Contato</a></nav>
+  <a class="brand" href="#"><b>Fernanda Santinato</b><small>Fisioterapia e Pilates</small></a>
+  <nav aria-label="Seções"><a href="#horarios">Horários</a><a href="#tratamentos">Tratamentos</a><a href="#equipe">Equipe</a><a class="keep" href="#contato">Contato</a></nav>
 </header>
 
 <main>
-<section class="hero" id="grade" aria-labelledby="t1">
+<section class="hero" aria-labelledby="t1">
   <div class="wrap">
-    <div class="intro">
-      <div class="in-1">
-        <p class="where">Jardim São Vicente · Itupeva</p>
-        <h1 id="t1">Escolha seu horário e venha fazer uma aula experimental</h1>
+    <div>
+      <p class="eyebrow in">Fisioterapeuta · Jardim São Vicente, Itupeva</p>
+      <h1 id="t1" class="in">Especialista em dor &amp; <span class="mark">movimento<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 5, 110 3, 197 9"/></svg></span></h1>
+      <p class="lead in" style="--d:80ms;--y:8px;--t:440ms">Terapias manuais, injetáveis e pilates clínico no estúdio da Fernanda Santinato. Escolha um horário da semana e venha fazer uma aula experimental.</p>
+      <div class="acts in" style="--d:130ms;--y:8px;--t:440ms">
+        <a class="btn" href="#horarios">Ver horários</a>
+        <a class="btn ghost" id="wa-hero" href="https://wa.me/5511934566699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5Z"/></svg>WhatsApp</a>
       </div>
-      <p class="lead in-2">Pilates nos aparelhos e no solo, e fisioterapia, no estúdio da Fernanda Santinato.</p>
     </div>
-
-    <div class="in-3">
-      <div class="boardhead"><h2>Horários da semana</h2><span id="week"></span></div>
-      <div class="tabs" id="tabs" role="tablist" aria-label="Dias da semana"></div>
-      <div class="grid" id="grid"></div>
-      <div class="legend"><span><i style="background:var(--sage)"></i>Aparelho</span><span><i style="box-shadow:inset 0 0 0 1px var(--line)"></i>Solo</span></div>
-      <div class="pick" id="pick">
-        <p id="sel">Escolha um horário na grade.</p>
-        <button class="btn" id="go" type="button">Pedir pelo Instagram</button>
-      </div>
-      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="visual" id="visual">
+      <div class="photo"><img src="img/fernanda.jpg" alt="Fernanda Santinato no estúdio" width="900" height="1125" fetchpriority="high" decoding="async" onerror="document.getElementById('visual').classList.add('nophoto');this.parentNode.remove()"></div>
+      <svg class="spine" id="spine" viewBox="0 0 120 520" role="img" aria-label="Desenho de uma coluna vertebral"></svg>
     </div>
   </div>
 </section>
 
-<section id="estudio" aria-labelledby="t2" style="padding-top:24px">
-  <div class="wrap">
-    <div class="studio">
-      <div class="rv">
-        <h2 id="t2" class="h2">O estúdio</h2>
-        <p class="sub">Na Av. Guanabara, 140, no Jardim São Vicente.</p>
-      </div>
-      <div class="offer rv" style="--d:60ms">
-        <div><h3>Pilates nos aparelhos</h3><p>Aulas no reformer e nos outros aparelhos, com a professora acompanhando de perto.</p></div>
-        <div><h3>Pilates no solo</h3><p>Exercícios no tapete, com bola, faixa e acessórios.</p></div>
-        <div><h3>Fisioterapia</h3><p>Tratamento de dores e recuperação depois de lesão ou cirurgia.</p></div>
-      </div>
+<section class="board" id="horarios" aria-labelledby="t2">
+  <div class="wrap in" style="--d:160ms;--y:8px;--t:460ms">
+    <div class="boardhead"><h2 id="t2">Horários da semana</h2><span id="week"></span></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Dias da semana"></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="background:var(--rose)"></i>Pilates nos aparelhos</span><span><i style="box-shadow:inset 0 0 0 1px var(--line)"></i>Pilates no solo</span></div>
+    <div class="pick" id="pick">
+      <p id="sel">Escolha um horário na grade.</p>
+      <button class="btn" id="go" type="button">Pedir pelo WhatsApp</button>
     </div>
-    <figure class="shot rv">
-      <img src="img/estudio.jpg" alt="O estúdio da Fernanda Santinato com os aparelhos de pilates" width="1600" height="686" loading="lazy" decoding="async" onerror="this.closest('figure').remove()">
-    </figure>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </div>
 </section>
 
-<section aria-labelledby="t3" style="padding-top:0">
+<section class="svc-s" id="tratamentos" aria-labelledby="t3">
   <div class="wrap">
-    <h2 id="t3" class="h2 rv">Como começar</h2>
+    <div class="svc-head">
+      <h2 id="t3" class="h2 rv">Do alívio da dor à <span class="mark">volta<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 50 4, 120 4, 197 10"/></svg></span> ao movimento</h2>
+      <p class="sub rv" style="--d:60ms">Cada tratamento começa entendendo a sua dor e a sua rotina. O pilates clínico entra para o corpo ganhar força e não voltar a travar.</p>
+    </div>
+    <div class="svc rv" style="--d:100ms">
+      <div><b>01</b><h3>Terapias manuais</h3><p>Técnicas feitas com as mãos, como a liberação miofascial, para soltar o que está travado e aliviar a dor.</p></div>
+      <div><b>02</b><h3>Injetáveis</h3><p>Aplicações para tratar a dor, quando indicadas no atendimento.</p></div>
+      <div><b>03</b><h3>Pilates clínico</h3><p>Nos aparelhos e no solo, com acompanhamento de perto e exercícios pensados para o seu caso.</p></div>
+      <div><b>04</b><h3>Reabilitação</h3><p>Recuperação depois de lesão ou cirurgia, e preparo para voltar ao esporte, como ombro e joelho.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t4">
+  <div class="wrap">
+    <h2 id="t4" class="h2 rv">Como começar</h2>
     <ol class="steps rv" style="--d:60ms">
       <li><h3>Escolha um horário</h3><p>Toque no horário que fica bom para você na grade da semana.</p></li>
-      <li><h3>Mande o pedido</h3><p>A mensagem já sai pronta com o dia, a hora e o tipo de aula.</p></li>
-      <li><h3>Venha para a aula experimental</h3><p>Você conhece o espaço, os aparelhos e a Fernanda.</p></li>
+      <li><h3>Mande o pedido</h3><p>A mensagem sai pronta no WhatsApp, com o dia, a hora e o tipo de aula.</p></li>
+      <li><h3>Venha conhecer o estúdio</h3><p>Na aula experimental você conhece o espaço, os aparelhos e a equipe.</p></li>
     </ol>
   </div>
 </section>
 
-<section class="about-s" id="sobre" aria-labelledby="t4">
-  <div class="wrap about" id="about">
-    <figure class="rv">
-      <img src="img/fernanda.jpg" alt="Fernanda Santinato no estúdio" width="960" height="1200" loading="lazy" decoding="async" onerror="document.getElementById('about').classList.add('nophoto');this.closest('figure').remove()">
-    </figure>
+<section class="team-s" id="equipe" aria-labelledby="t5">
+  <div class="wrap team" id="team">
+    <figure class="rv"><img src="img/equipe.jpg" alt="A equipe do estúdio Fernanda Santinato" width="1200" height="900" loading="lazy" decoding="async" onerror="document.getElementById('team').classList.add('nophoto');this.closest('figure').remove()"></figure>
     <div class="rv" style="--d:60ms">
-      <h2 id="t4" class="h2">Fernanda Santinato</h2>
-      <p>Fisioterapeuta e professora de pilates. É ela quem atende no estúdio do Jardim São Vicente, em Itupeva.</p>
-      <a class="btn ghost" href="https://www.instagram.com/fernandasantinato/" target="_blank" rel="noopener">Ver o Instagram do estúdio</a>
+      <h2 id="t5" class="h2">Aqui você não é só mais um <span class="mark">paciente<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 12 C 50 5, 120 3, 197 9"/></svg></span></h2>
+      <p>A Fernanda Santinato é fisioterapeuta especialista em dor e movimento. No estúdio do Jardim São Vicente, ela e a equipe atendem fisioterapia e pilates clínico.</p>
+      <div class="acts"><a class="btn ghost" href="https://www.instagram.com/fernandasantinato/" target="_blank" rel="noopener">Ver depoimentos no Instagram</a></div>
     </div>
   </div>
 </section>
@@ -261,12 +312,12 @@ footer .btn.ghost{background:transparent;color:#ECEBE5;border-color:#4a514c}
 
 <footer id="contato">
   <div class="wrap">
-    <h2 class="h2 rv">Venha fazer uma aula e conhecer o estúdio</h2>
-    <div class="cta rv" style="--d:60ms"><a class="btn" href="#grade">Escolher um horário</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Guanabara+140+Itupeva+SP" target="_blank" rel="noopener">Como chegar</a></div>
+    <h2 class="h2 rv">Venha fazer uma aula e sentir a <span class="mark">diferença<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 5, 110 3, 197 9"/></svg></span></h2>
+    <div class="acts rv" style="--d:60ms"><a class="btn" href="#horarios">Escolher um horário</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Guanabara+140+Itupeva+SP" target="_blank" rel="noopener">Como chegar</a></div>
     <div class="cols">
       <div><h3>Endereço</h3><p>Av. Guanabara, 140<br>Jardim São Vicente, Itupeva, SP</p></div>
+      <div><h3>WhatsApp</h3><p><a id="wlink" href="https://wa.me/5511934566699" target="_blank" rel="noopener">(11) 93456-6699</a></p></div>
       <div><h3>Instagram</h3><p><a href="https://www.instagram.com/fernandasantinato/" target="_blank" rel="noopener">@fernandasantinato</a></p></div>
-      <div id="wcol" hidden><h3>WhatsApp</h3><p><a id="wlink" href="#" target="_blank" rel="noopener"></a></p></div>
     </div>
     <p class="credit">Site feito por Fabricio Zanutti.</p>
   </div>
@@ -275,10 +326,9 @@ footer .btn.ghost{background:transparent;color:#ECEBE5;border-color:#4a514c}
 <script>
 (()=>{
 /* ====== EDITE AQUI ======
-   WHATSAPP: só números com DDD (ex.: '11987654321'). Vazio = o pedido vai pelo Instagram.
+   WHATSAPP: só números com DDD. É o número da bio do Instagram dela.
    GRADE: turmas fixas de cada dia. 1 = segunda ... 6 = sábado. Tipo: 'Aparelho' ou 'Solo'. */
-const WHATSAPP='';
-const INSTAGRAM='fernandasantinato';
+const WHATSAPP='11934566699';
 const GRADE={
   1:[['07:00','Solo'],['08:00','Aparelho'],['12:00','Solo'],['17:00','Aparelho'],['18:00','Solo'],['19:00','Aparelho']],
   2:[['07:00','Aparelho'],['08:00','Solo'],['12:00','Aparelho'],['17:00','Solo'],['18:00','Aparelho'],['19:00','Solo']],
@@ -290,26 +340,48 @@ const GRADE={
 /* ======================== */
 
 const $=id=>document.getElementById(id);
-const wd=['dom','seg','ter','qua','qui','sex','sáb'],wdl=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],mo=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],mol=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-const cap=s=>s[0].toUpperCase()+s.slice(1);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(0.23, 1, 0.32, 1)';
+
+/* coluna vertebral: as vértebras saem levemente tortas e se alinham, de baixo para cima */
+(function spine(){
+  const svg=$('spine'),NS='http://www.w3.org/2000/svg';
+  const N=22,top=14,bottom=440;
+  const xAt=t=>60+16*Math.sin(t*Math.PI*2.05-0.35);           /* curvas cervical, torácica e lombar */
+  let parts=[],y=top,cord='';
+  const sizes=[];for(let i=0;i<N;i++){const k=i/(N-1);sizes.push({w:18+30*Math.pow(k,1.15),h:9+9*k})}
+  const total=sizes.reduce((s,v)=>s+v.h,0),gap=(bottom-top-total)/(N-1);
+  sizes.forEach((s,i)=>{
+    const cy=y+s.h/2,t=(cy-top)/(bottom-top),x=xAt(t);
+    const dx=(i%2?1:-1)*(3+((i*7)%5)),dr=(i%3-1)*(4+(i%4));
+    const order=N-1-i,delay=Math.round(140+380*(1-Math.pow(1-order/(N-1),1.7)));
+    parts.push(`<g class="vt" style="--dx:${dx}px;--dr:${dr}deg;--d:${delay}ms"><line class="pr" x1="${(x-s.w/2-7).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${(x+s.w/2+7).toFixed(1)}" y2="${cy.toFixed(1)}"/><rect class="vb" x="${(x-s.w/2).toFixed(1)}" y="${(cy-s.h/2).toFixed(1)}" width="${s.w.toFixed(1)}" height="${s.h.toFixed(1)}" rx="${(s.h*0.38).toFixed(1)}"/></g>`);
+    cord+=(i?' L':'M')+x.toFixed(1)+' '+cy.toFixed(1);
+    y+=s.h+gap;
+  });
+  const sx=xAt(1);
+  parts.unshift(`<path class="cord fade-in" d="${cord}"/>`);
+  parts.push(`<path class="sac fade-in" d="M${sx-26} ${bottom+10} Q${sx} ${bottom+4} ${sx+26} ${bottom+10} L${sx+8} ${bottom+66} Q${sx} ${bottom+74} ${sx-8} ${bottom+66} Z"/>`);
+  svg.innerHTML=parts.join('');
+})();
+
+/* grade */
+const wd=['dom','seg','ter','qua','qui','sex','sáb'],wdl=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],mo=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'],mol=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const TIPO={Aparelho:'Aparelhos',Solo:'Solo'};
 const now=new Date();
 const isToday=d=>d.toDateString()===now.toDateString();
 const passed=(d,h)=>{if(!isToday(d))return false;const[hh,mm]=h.split(':').map(Number);return hh*60+mm<=now.getHours()*60+now.getMinutes()};
-/* próximos 6 dias sem domingo; hoje só entra se ainda tiver turma pela frente */
 const days=[];for(let i=0;days.length<6&&i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()===0)continue;if(i===0&&!(GRADE[d.getDay()]||[]).some(([h])=>!passed(d,h)))continue;days.push(d)}
 const goLabel=WHATSAPP?'Pedir pelo WhatsApp':'Pedir pelo Instagram';
 
-/* semana */
 const a=days[0],b=days[days.length-1];
 $('week').textContent=a.getMonth()===b.getMonth()?`${a.getDate()} a ${b.getDate()} de ${mol[b.getMonth()]}`:`${a.getDate()} de ${mo[a.getMonth()]} a ${b.getDate()} de ${mo[b.getMonth()]}`;
 
-/* monta uma vez; depois só troca atributos (assim as transições funcionam) */
 $('tabs').innerHTML=days.map((d,i)=>`<button type="button" class="tab" role="tab" id="tab${i}" data-i="${i}" aria-selected="${i===0}" aria-controls="c${i}" tabindex="${i===0?0:-1}"><small>${isToday(d)?'hoje':wd[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('');
 $('grid').innerHTML=days.map((d,di)=>{
   const list=GRADE[d.getDay()]||[];
-  const slots=list.map(([h,t],hi)=>{const off=passed(d,h);return `<button type="button" class="slot${t==='Solo'?' solo':''}" data-d="${di}" data-h="${hi}" aria-pressed="false"${off?' disabled':''}><b>${h}</b><small>${off?'já passou':t}</small></button>`}).join('');
+  const slots=list.map(([h,t],hi)=>{const off=passed(d,h);return `<button type="button" class="slot${t==='Solo'?' solo':''}" data-d="${di}" data-h="${hi}" aria-pressed="false"${off?' disabled':''}><b>${h}</b><small>${off?'já passou':TIPO[t]}</small></button>`}).join('');
   return `<div class="col${di===0?' act':''}" id="c${di}" role="tabpanel" aria-labelledby="tab${di}"><h3>${cap(wdl[d.getDay()])}${isToday(d)?' <em>hoje</em>':''}<small>${d.getDate()}</small></h3><div class="slots">${slots||'<p class="none">Sem turmas neste dia.</p>'}</div></div>`;
 }).join('');
 
@@ -325,11 +397,8 @@ function showDay(i,animate){
   act=i;
   tabs[i].setAttribute('aria-selected','true');tabs[i].tabIndex=0;
   cols[i].classList.add('act');
-  if(animate&&!reduce){
-    cols[i].querySelector('.slots').animate([{opacity:0,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:220,easing:EASE});
-  }
+  if(animate&&!reduce)cols[i].querySelector('.slots').animate([{opacity:0,transform:`translateX(${dir*14}px)`},{opacity:1,transform:'none'}],{duration:220,easing:EASE});
 }
-/* clique anima; teclado (setas) troca sem animação */
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)showDay(+t.dataset.i,e.detail!==0)});
 $('tabs').addEventListener('keydown',e=>{
   const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();
@@ -337,17 +406,14 @@ $('tabs').addEventListener('keydown',e=>{
 });
 
 const info=()=>{const[di,hi]=sel,d=days[di],[h,t]=GRADE[d.getDay()][hi];return{t,h,label:`${cap(wdl[d.getDay()])}, ${d.getDate()} de ${mol[d.getMonth()]}`}};
-
-/* texto e botão da barra; no celular ela aparece com um horário escolhido ou quando a grade sai da tela */
 function paint(fade){
   const jump=mq.matches&&!sel&&!gridVisible;
-  if(sel){const s=info();selP.innerHTML=`${s.h} · ${s.t}<small>${s.label}</small>`}
+  if(sel){const s=info();selP.innerHTML=`${s.h} · ${TIPO[s.t]}<small>${s.label}</small>`}
   else selP.textContent=jump?'Horários da semana':'Escolha um horário na grade.';
   go.textContent=jump?'Ver horários':goLabel;
   pick.classList.toggle('show',mq.matches&&(!!sel||!gridVisible));
   if(fade)selP.animate([{opacity:.35},{opacity:1}],{duration:reduce?120:180,easing:EASE});
 }
-
 $('grid').addEventListener('click',e=>{
   const b=e.target.closest('.slot');if(!b||b.disabled)return;
   const prev=document.querySelector('.slot[aria-pressed=true]');
@@ -357,35 +423,33 @@ $('grid').addEventListener('click',e=>{
   paint(true);
 });
 
-/* pedido: WhatsApp se tiver número; senão Instagram com a mensagem copiada */
 go.addEventListener('click',()=>{
   if(!sel){
-    if(mq.matches&&!gridVisible){$('grade').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+    if(mq.matches&&!gridVisible){$('horarios').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
     msg.className='msg err';msg.textContent='Escolha um horário na grade acima.';return;
   }
   const s=info();
-  const txt=`Olá, Fernanda! Quero fazer uma aula experimental: ${s.t.toLowerCase()}, ${s.label.toLowerCase()}, às ${s.h}.`;
+  const tipo=s.t==='Solo'?'pilates no solo':'pilates nos aparelhos';
+  const txt=`Olá, Fernanda! Quero fazer uma aula experimental de ${tipo}: ${s.label.toLowerCase()}, às ${s.h}.`;
   if(WHATSAPP){window.open(`https://wa.me/55${WHATSAPP}?text=${encodeURIComponent(txt)}`,'_blank','noopener');msg.className='msg';msg.textContent='Abrimos o WhatsApp com a mensagem pronta.';return}
   const ok=()=>{msg.className='msg';msg.textContent='Mensagem copiada. No perfil, toque em Mensagem, cole e envie.'};
   const fail=()=>{msg.className='msg';msg.textContent=`No perfil, toque em Mensagem e envie: "${txt}"`};
   try{navigator.clipboard.writeText(txt).then(ok,fail)}catch(_){fail()}
-  window.open(`https://www.instagram.com/${INSTAGRAM}/`,'_blank','noopener');
+  window.open('https://www.instagram.com/fernandasantinato/','_blank','noopener');
 });
 
-if(WHATSAPP){
-  $('wcol').hidden=false;
-  $('wlink').textContent=WHATSAPP.replace(/^(\d{2})(\d{4,5})(\d{4})$/,'($1) $2-$3');
-  $('wlink').href=`https://wa.me/55${WHATSAPP}`;
-}
-
-new IntersectionObserver(([e])=>{gridVisible=e.isIntersecting;paint(false)},{rootMargin:'0px 0px -20% 0px'}).observe($('grid'));
+/* "fora da grade" = já rolou para baixo dela, não antes de chegar */
+new IntersectionObserver(([e])=>{gridVisible=e.isIntersecting||e.boundingClientRect.top>0;paint(false)},{rootMargin:'0px 0px -20% 0px'}).observe($('grid'));
 mq.addEventListener('change',()=>paint(false));
 paint(false);
 
 /* revelar ao rolar */
 const rv=document.querySelectorAll('.rv');
 if(reduce||!('IntersectionObserver' in window)){rv.forEach(el=>el.classList.add('on'))}
-else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});rv.forEach(el=>io.observe(el))}
+else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);e.target.querySelectorAll('.mark path').forEach(p=>p.style.animationPlayState='running')}}),{rootMargin:'0px 0px -10% 0px'});
+  rv.forEach(el=>{io.observe(el);el.querySelectorAll('.mark path').forEach(p=>p.style.animationPlayState='paused')});
+}
 })();
 </script>
 </body>
