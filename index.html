@@ -83,6 +83,11 @@ img{display:block;max-width:100%}
 .visual.nophoto .spine{left:50%;transform:translateX(-50%)}
 .visual:not(.nophoto) .spine{display:none} /* com a foto, a coluna que ela segura já diz tudo */
 .visual:not(.nophoto){background:transparent}
+.vcard{display:none;flex-direction:column;justify-content:space-between;background:var(--rose);border-radius:20px;padding:16px}
+.vcard .k{font-size:13px;color:var(--muted)}
+.vcard ul{list-style:none;margin:0;padding:0}
+.vcard li{font-family:var(--display,inherit);font-weight:600;font-stretch:86%;font-size:19px;line-height:1.15;color:var(--wine);padding:9px 0;border-top:1px solid rgba(138,36,69,.18)}
+.vcard li:first-child{border-top:0;padding-top:0}
 /* a foto sobe como uma cortina e assenta: uma vez, ao abrir */
 @keyframes reveal{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes settle{from{transform:scale(1.08)}}
@@ -99,6 +104,11 @@ img{display:block;max-width:100%}
   .hero .wrap{grid-template-columns:1fr;gap:28px}
   .visual{order:-1;aspect-ratio:16/10;max-height:none;justify-self:stretch;border-radius:20px}
   .visual .photo{border-radius:20px}
+  /* com foto: retrato inteiro dela à esquerda, especialidades à direita (antes o corte largo deixava só o rosto) */
+  .visual:not(.nophoto){aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .visual:not(.nophoto) .photo{position:relative;inset:auto;aspect-ratio:4/5}
+  .visual:not(.nophoto) .vcard{display:flex}
+  .hero .lead .l1{display:none}
   .visual.nophoto{aspect-ratio:auto;height:clamp(150px,40vw,220px)}
   .spine{left:8px;top:8%;height:84%}
   .visual.nophoto .spine{left:50%}
@@ -295,7 +305,7 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
     <div>
       <p class="eyebrow in">Fisioterapeuta · Jardim São Vicente, Itupeva</p>
       <h1 id="t1" class="in">Especialista em dor &amp; <span class="mark">movimento<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 13 C 45 5, 110 3, 197 9"/></svg></span></h1>
-      <p class="lead in" style="--d:80ms;--y:8px;--t:440ms">Terapias manuais, injetáveis e pilates clínico no estúdio da Fernanda Santinato. Escolha um horário da semana e venha fazer uma aula experimental.</p>
+      <p class="lead in" style="--d:80ms;--y:8px;--t:440ms"><span class="l1">Terapias manuais, injetáveis e pilates clínico no estúdio da Fernanda Santinato. </span>Escolha um horário da semana e venha fazer uma aula experimental.</p>
       <div class="acts in" style="--d:130ms;--y:8px;--t:440ms">
         <a class="btn" href="#horarios">Ver horários</a>
         <a class="btn ghost" id="wa-hero" href="https://wa.me/5511934566699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5Z"/></svg>WhatsApp</a>
@@ -304,6 +314,14 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
     <div class="visual" id="visual">
       <div class="photo"><img src="img/fernanda.jpg" alt="Fernanda Santinato, de jaleco rosé, segurando um modelo de coluna vertebral" width="720" height="900" fetchpriority="high" decoding="async" onerror="document.getElementById('visual').classList.add('nophoto');this.parentNode.remove()"></div>
       <svg class="spine" id="spine" viewBox="0 0 120 520" role="img" aria-label="Desenho de uma coluna vertebral"></svg>
+      <div class="vcard" aria-hidden="true">
+        <ul>
+          <li class="in" style="--d:280ms;--y:6px;--t:400ms">Terapias manuais</li>
+          <li class="in" style="--d:330ms;--y:6px;--t:400ms">Injetáveis</li>
+          <li class="in" style="--d:390ms;--y:6px;--t:400ms">Pilates clínico</li>
+        </ul>
+        <p class="k in" style="--d:440ms;--y:6px;--t:400ms">No estúdio da Fernanda Santinato</p>
+      </div>
     </div>
   </div>
 </section>
