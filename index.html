@@ -24,6 +24,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.js{scroll-behavior:auto} /* com JS, o deslize dos links é feito no script (mesmo ritmo em todo celular) */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;font-stretch:88%;letter-spacing:-0.015em;text-wrap:balance}
@@ -439,6 +440,40 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE='cubic-bezier(0.23, 1, 0.32, 1)';
 
+/* ===== deslize até a seção ao clicar num link interno =====
+   acelera e freia (ease-in-out), dura conforme a distância (450–1000ms),
+   e para na hora se a pessoa tocar, rolar ou usar o teclado */
+let glideRAF=0;
+const stopGlide=()=>{if(glideRAF){cancelAnimationFrame(glideRAF);glideRAF=0}};
+['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,stopGlide,{passive:true}));
+function glideTo(el){
+  stopGlide();
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const to=el?Math.min(max,Math.max(0,el.getBoundingClientRect().top+scrollY)):0;
+  const from=scrollY,d=to-from;
+  if(reduce||Math.abs(d)<2){scrollTo(0,to);return}
+  const T=Math.min(1000,Math.max(450,Math.abs(d)*0.3)),t0=performance.now();
+  const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/T);
+    scrollTo(0,from+d*ease(p));
+    glideRAF=p<1?requestAnimationFrame(step):0;
+  };
+  glideRAF=requestAnimationFrame(step);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const id=a.getAttribute('href').slice(1);
+  const el=id?document.getElementById(id):null;
+  if(id&&!el)return;
+  e.preventDefault();
+  history.pushState(null,'',id?'#'+id:location.pathname+location.search);
+  glideTo(el);
+  /* leva o foco junto, para quem navega pelo teclado */
+  if(el){if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+});
+
 /* coluna vertebral: as vértebras saem levemente tortas e se alinham, de baixo para cima */
 (function spine(){
   const svg=$('spine'),NS='http://www.w3.org/2000/svg';
@@ -521,7 +556,7 @@ $('grid').addEventListener('click',e=>{
 
 go.addEventListener('click',()=>{
   if(!sel){
-    if(mq.matches&&!gridVisible){$('horarios').scrollIntoView({behavior:reduce?'auto':'smooth'});return}
+    if(mq.matches&&!gridVisible){glideTo($('horarios'));return}
     msg.className='msg err';msg.textContent='Escolha um horário na grade acima.';return;
   }
   const s=info();
