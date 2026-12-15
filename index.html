@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fernanda Santinato · Fisioterapia e Pilates em Itupeva</title>
+<meta name="claude:search" content="Prévia de site para um estúdio de fisioterapia e pilates, com serviços, passos para começar, grade semanal de aulas com vagas simulada, planos, espaço sobre a profissional, avaliações e contato. Visual calmo em pedra clara e verde escuro, uma só fonte sem serifa e linhas finas. Página única de estúdio de pilates com reserva de aula experimental.">
+<meta name="description" content="Fisioterapia e pilates no Jardim São Vicente, Itupeva. Veja a grade da semana e reserve uma aula experimental.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F4A3F'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='600' font-size='28' text-anchor='middle' fill='%23F5F3EE'%3EFS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Direção: a grade de horários da recepção, passada a limpo. Fundo pedra clara, tinta verde escura,
+   uma só fonte (Manrope), linhas finas no lugar de cartões, a grade semanal como peça principal.
+   Sem desenho de aparelho: onde vai foto, fica um espaço de foto honesto. */
+:root{
+  --bg:#F5F3EE; --bg-2:#ECE9E1; --photo:#DCD8CD; --ink:#1F2421; --muted:#5E655F; --line:#D9D5CA;
+  --green:#2F4A3F; --green-2:#3E5F51; --sage:#E1E6DC; --on-green:#F1F0EA; --on-green-muted:#AFBDB4;
+  --ease:cubic-bezier(0.23,1,0.32,1); --r:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:60;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+.note{background:var(--green);color:var(--on-green-muted);font-size:13px;line-height:20px;text-align:center;padding:8px 16px}
+.note b{color:var(--on-green);font-weight:600}
+
+/* menu flutuante */
+.nav{position:sticky;top:12px;z-index:30;display:flex;justify-content:center;padding:0 12px;margin-top:12px}
+.nav .bar{display:flex;align-items:center;gap:24px;padding:8px 8px 8px 20px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 8%,transparent),0 8px 24px -12px rgba(31,36,33,.25);max-width:100%}
+.nav .name{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav nav{display:flex;gap:20px;font-size:14px}
+.nav nav a{text-decoration:none;color:var(--muted);transition:color .2s var(--ease)}
+@media (hover:hover){.nav nav a:hover{color:var(--ink)}}
+@media (max-width:720px){.nav nav{display:none}.nav .bar{gap:12px;width:100%;justify-content:space-between}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:var(--on-green);font:600 15px/1 "Manrope",sans-serif;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(0.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+@media (hover:hover){.btn:hover{background:var(--green-2);border-color:var(--green-2)}.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}}
+
+/* hero */
+.hero{padding:64px 0 48px}
+.hero .top{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end}
+.where{font-size:14px;color:var(--muted);margin-bottom:20px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.04;max-width:680px}
+.hero .lead{font-size:18px;line-height:28px;color:var(--muted);max-width:32em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.proof{display:flex;gap:12px;align-items:baseline;margin-top:24px;font-size:14px;color:var(--muted)}
+.proof b{font-size:24px;color:var(--ink);font-weight:600;letter-spacing:-0.02em}
+.photo{position:relative;background:var(--photo);border-radius:var(--r);display:flex;align-items:flex-end;overflow:hidden}
+.photo span{position:relative;margin:20px;font-size:13px;line-height:20px;color:var(--muted);max-width:24em;background:color-mix(in srgb,var(--bg) 85%,transparent);padding:8px 12px;border-radius:8px}
+.photo span b{display:block;color:var(--ink);font-weight:600}
+.hero .photo{margin-top:48px;aspect-ratio:21/9}
+@media (max-width:860px){.hero{padding:40px 0 32px}.hero .top{grid-template-columns:1fr;gap:24px}.hero .photo{aspect-ratio:4/3;margin-top:32px}}
+
+section{padding:96px 0}
+@media (max-width:700px){section{padding:64px 0}}
+.sh{max-width:680px;margin-bottom:40px}
+.sh h2{font-size:clamp(30px,3.8vw,44px);line-height:1.1}
+.sh p{color:var(--muted);margin-top:12px;max-width:36em}
+
+/* o que tem */
+.offer{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.offer div{padding:24px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.offer h3{font-size:20px;line-height:28px}
+.offer p{grid-column:1/-1;color:var(--muted);font-size:15px;line-height:24px}
+.tag{font-size:12px;line-height:16px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;align-self:center;white-space:nowrap}
+@media (max-width:720px){.offer{grid-template-columns:1fr}}
+
+/* como começar */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{list-style:none;padding:24px;border-radius:var(--r);background:var(--bg-2);counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:999px;background:var(--green);color:var(--on-green);font-weight:600;font-size:14px;margin-bottom:16px}
+.steps h3{font-size:18px;line-height:28px;margin-bottom:4px}
+.steps p{color:var(--muted);font-size:15px;line-height:24px}
+.steps{padding:0;margin:0}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+.aside{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* frase grande */
+.say{background:var(--green);color:var(--on-green)}
+.say p{font-size:clamp(30px,4.4vw,52px);line-height:1.12;font-weight:600;letter-spacing:-0.025em;max-width:900px}
+.say .w{color:color-mix(in srgb,var(--on-green) 30%,var(--green));transition:color .7s var(--ease)}
+.say .w.on{color:var(--on-green)}
+
+/* grade semanal */
+.tabs{display:none;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-width:64px;min-height:56px;border-radius:10px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tab small{font-size:12px;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] small{color:#c9cdc8}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg)}
+.col+.col{border-left:1px solid var(--line)}
+.col h3{font-size:14px;line-height:20px;padding:12px;border-bottom:1px solid var(--line);background:var(--bg-2);display:flex;justify-content:space-between;gap:8px}
+.col h3 small{font-weight:400;color:var(--muted)}
+.slots{display:grid;gap:6px;padding:8px}
+.slot{min-height:56px;border-radius:8px;border:1px solid transparent;background:var(--sage);text-align:left;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;line-height:1.25;transition:background-color .2s var(--ease),transform .14s var(--ease);-webkit-tap-highlight-color:transparent}
+.slot b{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
+.slot small{font-size:12px;color:var(--muted)}
+.slot:active{transform:scale(0.98)}
+@media (hover:hover){.slot:hover{background:#d3dccd}}
+.slot.solo{background:var(--bg-2)}
+@media (hover:hover){.slot.solo:hover{background:#e2ded4}}
+.slot[aria-pressed=true]{background:var(--green);color:var(--on-green)}
+.slot[aria-pressed=true] small{color:var(--on-green-muted)}
+.slot:disabled{background:transparent;border:1px dashed var(--line);color:color-mix(in srgb,var(--ink) 35%,transparent);cursor:not-allowed}
+.slot:disabled small{color:inherit}
+.slot:disabled:active{transform:none}
+@media (max-width:860px){
+  .tabs{display:flex}
+  .grid{grid-template-columns:1fr}
+  .col{display:none}.col.act{display:block}
+  .col+.col{border-left:0}
+  .slots{grid-template-columns:repeat(2,1fr);gap:8px;padding:12px}
+}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.reserve{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 16px 16px 24px;border-radius:var(--r);background:var(--bg-2)}
+.reserve p{font-weight:500}
+.msg{margin-top:12px;font-size:14px;line-height:20px;min-height:20px}
+.msg.err{color:#8a3b2a}
+
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.plan{padding:32px 24px}
+.plan+.plan{border-left:1px solid var(--line)}
+.plan h3{font-size:20px;line-height:28px}
+.plan .pr{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-0.02em;margin:16px 0 4px;color:var(--muted)}
+.plan small{color:var(--muted);font-size:14px}
+@media (max-width:760px){.plans{grid-template-columns:1fr}.plan+.plan{border-left:0;border-top:1px solid var(--line)}}
+
+/* sobre */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.about .photo{aspect-ratio:4/5}
+.about p{color:var(--muted);margin-top:16px;max-width:34em}
+.fill{display:grid;gap:8px;margin-top:24px}
+.fill div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fill span{color:var(--muted)}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:32px}.about .photo{aspect-ratio:4/3}}
+
+/* avaliações */
+.rev{display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:start}
+.big{font-size:clamp(72px,10vw,112px);line-height:1;font-weight:600;letter-spacing:-0.04em}
+.rev .sub{color:var(--muted);font-size:15px;margin-top:8px}
+.q{padding:20px 0;border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q p{font-size:18px;line-height:28px;color:color-mix(in srgb,var(--ink) 50%,transparent)}
+.q small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+@media (max-width:760px){.rev{grid-template-columns:1fr;gap:24px}}
+
+/* rodapé */
+footer{background:var(--ink);color:#ECEBE5;padding:96px 0 40px}
+footer h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;max-width:680px}
+footer .cta{display:flex;gap:12px;flex-wrap:wrap;margin:32px 0 80px}
+footer .btn{background:#ECEBE5;color:var(--ink);border-color:#ECEBE5}
+footer .btn.ghost{background:transparent;color:#ECEBE5;border-color:#4a514c}
+@media (hover:hover){footer .btn:hover{background:#fff;border-color:#fff}footer .btn.ghost:hover{background:#ECEBE5;color:var(--ink)}}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:32px;border-top:1px solid #3a403c}
+.cols h3{font-size:13px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#9aa39c;margin-bottom:12px}
+.cols p{font-size:15px;line-height:24px}
+.cols a{text-underline-offset:3px}
+.pend{color:#9aa39c;font-size:13px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.credit{margin-top:64px;font-size:13px;color:#9aa39c}
+
+/* barra fixa no celular */
+.mbar{display:none}
+@media (max-width:720px){
+  .mbar{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(140%);transition:transform .5s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar .btn{width:100%;box-shadow:0 8px 24px -8px rgba(31,36,33,.5)}
+}
+
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.say .w{transition:none}.mbar{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="note"><b>Prévia</b> feita para a Fernanda Santinato. Telefone, preços, horários e fotos ainda serão confirmados com ela.</div>
+
+<div class="nav"><div class="bar">
+  <a class="name" href="#conteudo">Fernanda Santinato</a>
+  <nav aria-label="Seções"><a href="#estudio">O estúdio</a><a href="#grade">Horários</a><a href="#planos">Planos</a><a href="#contato">Contato</a></nav>
+  <a class="btn sm" href="#grade">Aula experimental</a>
+</div></div>
+
+<main id="conteudo">
+<section class="hero" aria-labelledby="t1">
+  <div class="wrap">
+    <div class="top">
+      <div class="rv">
+        <p class="where">Fisioterapia e Pilates · Jardim São Vicente, Itupeva</p>
+        <h1 id="t1">Pilates e fisioterapia com a grade da semana na palma da mão</h1>
+      </div>
+      <div class="rv">
+        <p class="lead">Veja os horários com vaga, escolha o seu e reserve uma aula experimental para conhecer o estúdio e a Fernanda.</p>
+        <div class="acts"><a class="btn" href="#grade">Ver horários da semana</a><a class="btn ghost" href="#contato">Como chegar</a></div>
+        <div class="proof"><b>5,0</b><span>no Google, com 65 avaliações</span></div>
+      </div>
+    </div>
+    <div class="photo rv" role="img" aria-label="Espaço reservado para foto do estúdio"><span><b>Foto principal</b>O estúdio com os aparelhos, de preferência com luz do dia.</span></div>
+  </div>
+</section>
+
+<section id="estudio" aria-labelledby="t2" style="padding-top:48px">
+  <div class="wrap">
+    <div class="sh rv"><h2 id="t2">O que tem no estúdio</h2><p>Fisioterapia e pilates estão no nome do estúdio. O resto é sugestão para a Fernanda ajustar.</p></div>
+    <div class="offer rv">
+      <div><h3>Pilates nos aparelhos</h3><span class="tag">a confirmar</span><p>Aulas no reformer e nos outros aparelhos, com a professora acompanhando de perto.</p></div>
+      <div><h3>Pilates no solo</h3><span class="tag">a confirmar</span><p>Exercícios no tapete, com bola, faixa e acessórios.</p></div>
+      <div><h3>Fisioterapia</h3><span class="tag">a confirmar</span><p>Tratamento de dores e recuperação depois de lesão ou cirurgia.</p></div>
+      <div><h3>Avaliação antes de começar</h3><span class="tag">a confirmar</span><p>Uma primeira conversa para entender a sua rotina e o que você sente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t3" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><h2 id="t3">Como começar</h2></div>
+    <ol class="steps rv">
+      <li><h3>Escolha um horário</h3><p>Na grade abaixo aparecem só as turmas que ainda têm vaga.</p></li>
+      <li><h3>Faça a aula experimental</h3><p>Você conhece o espaço, os aparelhos e o jeito da Fernanda dar aula.</p></li>
+      <li><h3>Fique com o plano que cabe</h3><p>Uma, duas ou três vezes por semana, no horário que já é seu.</p></li>
+    </ol>
+    <p class="aside rv">Ordem sugerida. A Fernanda ajusta do jeito que ela atende.</p>
+  </div>
+</section>
+
+<section class="say" aria-label="Por que reservar pelo site">
+  <div class="wrap"><p id="say">Você vê onde tem vaga, reserva pelo celular e chega já sabendo qual é a sua turma.</p></div>
+</section>
+
+<section id="grade" aria-labelledby="t4">
+  <div class="wrap">
+    <div class="sh rv"><h2 id="t4">Horários da semana</h2><p>Grade de exemplo. No site de verdade, a Fernanda coloca as turmas dela e as vagas se atualizam sozinhas.</p></div>
+    <div class="rv">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Dias da semana"></div>
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span><i style="background:var(--sage)"></i>Aparelho</span><span><i style="background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--line)"></i>Solo</span><span><i style="box-shadow:inset 0 0 0 1px var(--line);border:1px dashed var(--line)"></i>Turma cheia</span></div>
+      <div class="reserve"><p id="sel">Nenhum horário escolhido.</p><button class="btn" id="go" type="button">Reservar aula experimental</button></div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="planos" aria-labelledby="t5" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><h2 id="t5">Planos de pilates</h2><p>Formato comum em estúdios. Os valores entram quando a Fernanda passar a tabela dela.</p></div>
+    <div class="plans rv">
+      <div class="plan"><h3>1 vez por semana</h3><div class="pr">R$ a definir</div><small>4 aulas no mês</small></div>
+      <div class="plan"><h3>2 vezes por semana</h3><div class="pr">R$ a definir</div><small>8 aulas no mês</small></div>
+      <div class="plan"><h3>3 vezes por semana</h3><div class="pr">R$ a definir</div><small>12 aulas no mês</small></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t6" style="background:var(--bg-2)">
+  <div class="wrap about">
+    <div class="photo rv" role="img" aria-label="Espaço reservado para foto da Fernanda"><span><b>Foto da Fernanda</b>No estúdio, de preferência dando aula.</span></div>
+    <div class="rv">
+      <h2 id="t6" style="font-size:clamp(30px,3.8vw,44px);line-height:1.1">Quem vai te atender</h2>
+      <p>Aqui entra a história da Fernanda, contada por ela: onde estudou, há quanto tempo atende e o que ela mais gosta no trabalho.</p>
+      <div class="fill"><div>Formação<span>a preencher</span></div><div>Registro no Crefito<span>a preencher</span></div><div>Especializações<span>a preencher</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t7">
+  <div class="wrap rev">
+    <div class="rv"><h2 id="t7" style="font-size:20px;line-height:28px;margin-bottom:16px">O que os alunos dizem</h2><div class="big">5,0</div><p class="sub">no Google, com 65 avaliações. Número visto em 7 de dezembro.</p></div>
+    <div class="rv">
+      <div class="q"><p>Aqui entra uma avaliação real do Google, copiada com autorização do aluno.</p><small>Nome do aluno</small></div>
+      <div class="q"><p>Segunda avaliação real.</p><small>Nome do aluno</small></div>
+      <div class="q"><p>Terceira avaliação real.</p><small>Nome do aluno</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contato">
+  <div class="wrap">
+    <h2 class="rv">Venha fazer uma aula e conhecer o estúdio</h2>
+    <div class="cta rv"><a class="btn" href="#grade">Escolher um horário</a><span class="btn ghost" aria-disabled="true" title="Número a confirmar">WhatsApp em breve</span></div>
+    <div class="cols">
+      <div><h3>Endereço</h3><p>Av. Guanabara, 140<br>Jardim São Vicente, Itupeva, SP</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Av.+Guanabara+140+Itupeva+SP">Abrir no mapa</a></p></div>
+      <div><h3>Horário</h3><p>Dias e horários de atendimento</p><p class="pend" style="margin-top:8px">A confirmar com a Fernanda</p></div>
+      <div><h3>Contato</h3><p>WhatsApp (11) ____-____<br>Instagram <a href="https://www.instagram.com/fernandasantinato/">@fernandasantinato</a></p><p class="pend" style="margin-top:8px">Telefone a confirmar com a Fernanda</p></div>
+    </div>
+    <p class="credit">Prévia feita por Fabricio Zanutti, site e agenda online para pequenos negócios de Itupeva.</p>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn" href="#grade">Ver horários e reservar</a></div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const wd=['dom','seg','ter','qua','qui','sex','sáb'],wdl=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],mo=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const days=[];for(let t=new Date(),i=0;days.length<6&&i<14;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(d.getDay()!==0)days.push(d)}
+const H=['07:00','08:00','12:00','17:00','18:00','19:00'],T=['Aparelho','Solo'];
+const vag=(d,i)=>d.getDay()===6&&i>1?-1:(d.getDate()+i*2)%4; // -1: sem turma; 0: cheia
+let sel=null,act=0;
+function render(){
+  $('tabs').innerHTML=days.map((d,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i===act}" aria-controls="c${i}"><small>${wd[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('');
+  $('grid').innerHTML=days.map((d,di)=>`<div class="col${di===act?' act':''}" id="c${di}"><h3>${wdl[d.getDay()].replace(/^./,c=>c.toUpperCase())}<small>${d.getDate()} ${mo[d.getMonth()]}</small></h3><div class="slots">${H.map((h,hi)=>{
+    const v=vag(d,hi);if(v<0)return'';const t=T[(di+hi)%2];const on=sel&&sel[0]===di&&sel[1]===hi;
+    return `<button type="button" class="slot${t==='Solo'?' solo':''}" data-d="${di}" data-h="${hi}" aria-pressed="${!!on}"${v===0?' disabled':''}><b>${h}</b><small>${t} · ${v===0?'cheia':v+(v>1?' vagas':' vaga')}</small></button>`}).join('')}</div></div>`).join('');
+  $('sel').textContent=sel?`${T[(sel[0]+sel[1])%2]}, ${wdl[days[sel[0]].getDay()]} ${days[sel[0]].getDate()} de ${mo[days[sel[0]].getMonth()]}, às ${H[sel[1]]}`:'Nenhum horário escolhido.';
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;act=+b.dataset.i;render();$('tabs').querySelector(`[data-i="${act}"]`).focus({preventScroll:true})});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;sel=[+b.dataset.d,+b.dataset.h];$('msg').textContent='';$('msg').className='msg';render();const n=$('grid').querySelector(`.slot[data-d="${sel[0]}"][data-h="${sel[1]}"]`);if(n)n.focus({preventScroll:true})});
+$('go').addEventListener('click',()=>{const m=$('msg');if(!sel){m.className='msg err';m.textContent='Escolha um horário com vaga na grade acima.';return}m.className='msg';m.textContent=`Aula experimental pedida: ${$('sel').textContent} (simulação, nada foi enviado).`});
+render();
+
+const mbar=$('mbar');
+new IntersectionObserver(([e])=>mbar.classList.toggle('show',!e.isIntersecting),{rootMargin:'-80px 0px 0px 0px'}).observe(document.querySelector('.hero'));
+new IntersectionObserver(([e])=>{if(e.isIntersecting)mbar.classList.remove('show')},{threshold:.05}).observe($('grid'));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
+
+const say=$('say');say.setAttribute('aria-label',say.textContent);
+say.innerHTML=say.textContent.split(' ').map(w=>`<span class="w" aria-hidden="true">${w}</span>`).join(' ');
+const words=[...say.querySelectorAll('.w')];
+if(reduce){words.forEach(w=>w.classList.add('on'))}else{
+  let tick=false;const upd=()=>{tick=false;const line=innerHeight*0.62;words.forEach(w=>w.classList.toggle('on',w.getBoundingClientRect().top<line))};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+}
+})();
+</script>
+</body>
+</html>
