@@ -109,9 +109,11 @@ img{display:block;max-width:100%}
   .visual:not(.nophoto) .photo{position:relative;inset:auto;aspect-ratio:4/5}
   .visual:not(.nophoto) .vcard{display:flex}
   .hero .lead .l1{display:none}
-  .visual.nophoto{aspect-ratio:auto;height:clamp(150px,40vw,220px)}
   .spine{left:8px;top:8%;height:84%}
-  .visual.nophoto .spine{left:50%}
+  /* sem foto: a coluna desenhada ocupa a metade esquerda, as especialidades a direita */
+  .visual.nophoto{aspect-ratio:auto;height:auto;background:transparent;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .visual.nophoto .spine{position:static;transform:none;width:100%;height:208px;padding:16px 0;box-sizing:border-box;background:var(--rose);border-radius:20px}
+  .visual.nophoto .vcard{display:flex}
   .eyebrow{margin-bottom:10px}
   .hero h1{font-size:clamp(36px,10.4vw,56px)}
   .lead{font-size:16px;line-height:25px;margin-top:14px}
@@ -311,8 +313,9 @@ footer .btn.ghost{background:transparent;color:var(--on-wine);border-color:rgba(
         <a class="btn ghost" id="wa-hero" href="https://wa.me/5511934566699" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5Z"/></svg>WhatsApp</a>
       </div>
     </div>
-    <div class="visual" id="visual">
-      <div class="photo"><img src="img/fernanda.jpg" alt="Fernanda Santinato, de jaleco rosé, segurando um modelo de coluna vertebral" width="720" height="900" fetchpriority="high" decoding="async" onerror="document.getElementById('visual').classList.add('nophoto');this.parentNode.remove()"></div>
+    <!-- sem foto no topo até chegar uma foto profissional dela; para voltar, tirar "nophoto" e descomentar a linha abaixo -->
+    <div class="visual nophoto" id="visual">
+      <!-- <div class="photo"><img src="img/fernanda.jpg" alt="Fernanda Santinato" width="720" height="900" fetchpriority="high" decoding="async" onerror="document.getElementById('visual').classList.add('nophoto');this.parentNode.remove()"></div> -->
       <svg class="spine" id="spine" viewBox="0 0 120 520" role="img" aria-label="Desenho de uma coluna vertebral"></svg>
       <div class="vcard" aria-hidden="true">
         <ul>
